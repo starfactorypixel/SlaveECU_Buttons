@@ -3,7 +3,7 @@
 #include "CanObj/CanBlockInfo.hpp"
 #include "CanObj/CanBlockCfg.hpp"
 #include "CanObj/CanButtonObj.hpp"
-#include "CanObj/CanInputObj.hpp"
+#include "CanObj/CanInfoParamFunc.hpp"
 #include "CANFunc.h"
 #include <DrakePinD.hpp>
 
@@ -12,7 +12,7 @@ extern bool HAL_CAN_Send(can_object_id_t id, uint8_t *data, uint8_t length);
 
 namespace CANLib
 {
-	static constexpr uint8_t CFG_CANObjectsCount = 6;
+	static constexpr uint8_t CFG_CANObjectsCount = 9;
 	static constexpr uint16_t CAN_BASE_ID = 0x0220;
 	
 	DrakePinD can_rs({GPIOA, GPIO_PIN_15}, DrakePin::OutputOpenDrain, DrakePin::High);
@@ -25,10 +25,19 @@ namespace CANLib
 	CanButtonObj obj_buttonled_1(CAN_BASE_ID+4, ButtonsLeds::OnButtonSet);
 	CanButtonObj obj_buttonled_2(CAN_BASE_ID+5, ButtonsLeds::OnButtonSet);
 	CanButtonObj obj_buttonled_3(CAN_BASE_ID+6, ButtonsLeds::OnButtonSet);
-	CanInputObj<uint16_t> obj_input_1(CAN_BASE_ID+7, 125, Analog::GetRegularValuePtr(Analog::PORT_IN1));
-	CanInputObj<uint16_t> obj_input_2(CAN_BASE_ID+8, 125, Analog::GetRegularValuePtr(Analog::PORT_IN2));
-	CanInputObj<uint16_t> obj_input_3(CAN_BASE_ID+9, 125, Analog::GetRegularValuePtr(Analog::PORT_IN3));
-	CanInputObj<uint16_t> obj_input_4(CAN_BASE_ID+10, 125, Analog::GetRegularValuePtr(Analog::PORT_IN4));
+
+	template <Analog::port_regular_t port> 
+	uint16_t GetPortMv()
+	{
+		uint16_t adc = Analog::GetRegularValue(port);
+		uint16_t mv = Analog::VoltCalcInput.GetmV(adc);
+		return mv;
+	}
+
+	CanInfoParamFunc<uint16_t> obj_input_1(CAN_BASE_ID+7,  125, GetPortMv<Analog::PORT_IN1>);
+	CanInfoParamFunc<uint16_t> obj_input_2(CAN_BASE_ID+8,  125, GetPortMv<Analog::PORT_IN2>);
+	CanInfoParamFunc<uint16_t> obj_input_3(CAN_BASE_ID+9,  125, GetPortMv<Analog::PORT_IN3>);
+	CanInfoParamFunc<uint16_t> obj_input_4(CAN_BASE_ID+10, 125, GetPortMv<Analog::PORT_IN4>);
 	
 	
 	void CAN_Enable()
