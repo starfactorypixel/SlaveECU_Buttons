@@ -1,9 +1,9 @@
 #pragma once
 #include <CANLibrary.h>
-#include "CanObj/CanBlockInfo.hpp"
-#include "CanObj/CanBlockCfg.hpp"
+#include <CanObj/CanBlockInfo.hpp>
+#include <CanObj/CanBlockCfg.hpp>
 #include "CanObj/CanButtonObj.hpp"
-#include "CanObj/CanInfoParamFunc.hpp"
+#include <CanObj/CanInfoParamFunc.hpp>
 #include "CANFunc.h"
 #include <DrakePinD.hpp>
 
