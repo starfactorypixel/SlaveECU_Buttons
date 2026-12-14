@@ -1,11 +1,11 @@
 #pragma once
 #include <inttypes.h>
 #include <CanObjectBase.h>
-#include <CanObj/IButtonObjSender.hpp>
+#include "CanObj/ICanButton.hpp"
 
 // Данный объект реализует обработку кнопок: set, event
 
-class CanButtonObj : public CANObjectBase, public IButtonObjSender
+class CanButton : public CANObjectBase, public ICanButton
 {
 	struct __attribute__((packed)) set_t { uint8_t fId; uint8_t btn; uint8_t state; };
 	struct __attribute__((packed)) event_ok_t { uint8_t fId = CAN_FUNC_EVENT_OK; uint8_t btn; uint8_t state; };
@@ -13,7 +13,7 @@ class CanButtonObj : public CANObjectBase, public IButtonObjSender
 	using function_set_t = void (*)(uint8_t btn, uint8_t state);
 
 	public:
-		CanButtonObj(can_object_id_t id, function_set_t ctrl) : CANObjectBase(id), _FuncSet(ctrl)
+		CanButton(function_set_t ctrl) : CANObjectBase(), _FuncSet(ctrl)
 		{
 			return;
 		}

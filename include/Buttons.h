@@ -1,11 +1,11 @@
 #pragma once
 #include <inttypes.h>
 #include <DrakePinD.hpp>
-#include <CanObj/IButtonObjSender.hpp>
+#include "CanObj/ICanButton.hpp"
 
-extern IButtonObjSender &ButtonLed1;
-extern IButtonObjSender &ButtonLed2;
-extern IButtonObjSender &ButtonLed3;
+extern ICanButton &ICanButton1Obj;
+extern ICanButton &ICanButton2Obj;
+extern ICanButton &ICanButton3Obj;
 
 namespace ButtonsLeds
 {
@@ -24,17 +24,17 @@ namespace ButtonsLeds
 		{
 			case 0:
 			{
-				ButtonLed1.EventOk(btn_number, btn_state);
+				ICanButton1Obj.EventOk(btn_number, btn_state);
 				break;
 			}
 			case 1:
 			{
-				ButtonLed2.EventOk(btn_number, btn_state);
+				ICanButton2Obj.EventOk(btn_number, btn_state);
 				break;
 			}
 			case 2:
 			{
-				ButtonLed3.EventOk(btn_number, btn_state);
+				ICanButton3Obj.EventOk(btn_number, btn_state);
 				break;
 			}
 		}
