@@ -19,7 +19,7 @@ namespace CANLib
 	CANManager<CFG_CANObjectsCount> can_manager(&HAL_CAN_Send, &HAL_GetTick, &OnInterruptCtrl);
 	
 	CanBlockInfo obj_block_info(OnStaticInfoReq, OnDynamicInfoReq);
-	CanBlockCfg obj_block_cfg(OnCfgSaveReset, block_cfg_table, block_cfg_table_count);
+	CanBlockCfg obj_block_cfg(block_cfg_table, block_cmd_table);
 
 	CanButton obj_buttonled_1(ButtonsLeds::OnButtonSet);
 	CanButton obj_buttonled_2(ButtonsLeds::OnButtonSet);

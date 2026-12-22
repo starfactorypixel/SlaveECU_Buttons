@@ -37,22 +37,15 @@ namespace CANLib
 		return;
 	}
 
-	static const CanBlockCfg::config_item_t block_cfg_table[] =
+	uint8_t tmp_dummy = 1;
+	static const CanBlockCfg::cfg_item_t block_cfg_table[] =
 	{
-/*
-		{1, sizeof(uint16_t), &Config::obj.body.in1.interval_ms},
-		{2, sizeof(uint16_t), &Config::obj.body.in2.interval_ms},
-		{3, sizeof(uint16_t), &Config::obj.body.in3.interval_ms},
-		{4, sizeof(uint16_t), &Config::obj.body.in4.interval_ms},
-		{5, sizeof(uint16_t), &Config::obj.body.in5.interval_ms},
-		{6, sizeof(uint16_t), &Config::obj.body.in6.interval_ms},
-*/
+		{1, &tmp_dummy},
 	};
-	static constexpr uint8_t block_cfg_table_count = sizeofarray(block_cfg_table);
-	
-	void OnCfgSaveReset()
+
+	static const CanBlockCfg::cmd_item_t block_cmd_table[] = 
 	{
-		return;
-	}
-	
+		{1, [](uint8_t cmd_id){ /*Config::Commit();*/ } },
+	};
+
 };
